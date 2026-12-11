@@ -24,6 +24,30 @@
           "value": "这个比较刻画了总和约束对每个超二进制展开的 Stern 权重的影响。它确定哪些展开被排除，并把保留展开的权重调整为分拆实际折半步骤所贡献的权重。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list gives unit weight at zero. At one the zero expansion has its cut at one. Zero extension covers later positions and the balance condition rules out cuts beyond the finite window.",
+        "correspondence": {
+          "conclusion": "For every positive total the signed Stern and partition polynomial difference equals the omitted weights plus the exponent changes. The zero partition polynomial equals one.",
+          "correspondence": "The composition type enforces positive ordered parts and their exact total. The finite digit functions include every expansion because a nonzero digit at position n or later exceeds the positive branch total minus one. The cut range is exhaustive because at cuts beyond n the shifted suffix vanishes and the lower digit sum is at most n minus one. Polynomial sums count the ones on all positions or on lower positions as specified.",
+          "definitions": "Definition one supplies the partitions. Section two supplies the digits and hyperbinary alphabet. Equation twenty-five supplies the cut, and Equation A14 supplies the full weights.",
+          "hypotheses": "The lists have positive ordered parts with the prescribed total. Every step takes a floor or ceiling half. Expansions have finite support, and admissible cuts meet both the binary suffix and balance conditions.",
+          "reviewer": "site-review-5JYncNNL7HcJsUkceMUb1WlVt-2M5TcD0FpREe4VsT8",
+          "scope": "The exact registered identity is a written result directly implied by Definition one, Lemma eleven and Equation A14, as distinguished from the broader independently posed weighted question in Section six. The two-regularity question concerns the integer count sequence and has a separate target.",
+          "source_statement": "Section six, third paragraph, printed page eighteen, asks how retaining the total condition changes the polynomials obtained by weighting the rounding digit one."
+        },
+        "dependencies": "The mathematical correspondence uses Definition one, Equations six through eight, Equation twenty-five, Lemma eleven and Equation A14. The Lean target imports Mathlib for compositions, finite sums and integer polynomials.",
+        "domains": "The starting total is a natural number including zero. For positive totals, the expansions have digits zero through two and the full equation is in integer polynomials.",
+        "evidence": {
+          "audit_sha256": "caa65831d687a4dd4402541d42f1abfc9ed4f21efa39d51ac72b96cb91067752",
+          "owner_pull_request": 1,
+          "proposal_sha256": "348dd508dd9073e6324553b33715c42ce9cae56afd2a19ccf84e4ee899865ae0"
+        },
+        "nonvacuity": "The zero and one cases have actual partitions. The ordinary binary expansion fits the digit space at every positive input, with the full outer natural number quantifier retained.",
+        "preparer": "site-publication-cc8deb0386ed0721ae39aeed6f085f081f962f94",
+        "reviewer": "site-review-5JYncNNL7HcJsUkceMUb1WlVt-2M5TcD0FpREe4VsT8",
+        "source_sha256": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4",
+        "target_digest": "7b4028d87d2f5a9a68f7c54a03945087743784a8e98b84142f36539773d0eb2d"
+      },
       "source": {
         "authors": [
           "Max A. Alekseyev"
@@ -34,7 +58,7 @@
         "revision": "cc8deb0386ed0721ae39aeed6f085f081f962f94",
         "sha256": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b4028d87d2f5a9a68f7c54a03945087743784a8e98b84142f36539773d0eb2d"
     }
   }

@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011353-4C55-AlekseyevWeightedHalvingPartitionPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "How does requiring the parts to sum to the starting integer change the polynomial that assigns a factor of $t$ to each step with $q_i=1$? Give the following comparison with the classical Stern polynomial for every $n\\ge1$ as an identity in $\\mathbb Z[t]$.\n$$S_n(t)-P_n(t)=\\sum_{\\substack{e\\in E_n\\\\C(e)=\\varnothing}}t^{u(e)}\n+\\sum_{e\\in E_n}\\sum_{k\\in C(e)}\\bigl(t^{u(e)}-t^{u_k(e)}\\bigr).$$\nThe first sum accounts for expansions with no admissible cut. The second adjusts the weight to count the ones among the rounding digits below the cut. At $n=0$ show that $P_0(t)=1$.",
+          "title": "How does the sum constraint change the weighted halving-partition polynomials?",
+          "value": "The comparison describes how the total condition affects the Stern weight of each expansion. It identifies the excluded expansions and adjusts the weight of each retained expansion to count the steps that actually occur in the partition."
+        },
+        "zh": {
+          "statement": "要求分拆各项之和等于起始整数时，每遇到一个 $q_i=1$ 就乘以 $t$ 所得的多项式会怎样改变？对每个 $n\\ge1$，请证明它和经典 Stern 多项式在 $\\mathbb Z[t]$ 中满足下列恒等式。\n$$S_n(t)-P_n(t)=\\sum_{\\substack{e\\in E_n\\\\C(e)=\\varnothing}}t^{u(e)}\n+\\sum_{e\\in E_n}\\sum_{k\\in C(e)}\\bigl(t^{u(e)}-t^{u_k(e)}\\bigr).$$\n第一个和计算没有容许切分位置的展开。第二个和调整权重，使指数只计算切分位置以下的舍入数字中的一。当 $n=0$ 时，证明 $P_0(t)=1$。",
+          "title": "总和约束怎样改变折半分拆的加权多项式？",
+          "value": "这个比较刻画了总和约束对每个超二进制展开的 Stern 权重的影响。它确定哪些展开被排除，并把保留展开的权重调整为分拆实际折半步骤所贡献的权重。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Max A. Alekseyev"
+        ],
+        "locator": "Third paragraph of Section 6 on printed page 18, referring to the balance identity in Equation 7 in Section 2.",
+        "path": "README.md",
+        "prior_credit": "Max A. Alekseyev posed the weighted question. Clark Kimberling introduced halving partitions in the OEIS. S. Klavžar, U. Milutinović, and C. Petr identified the unrestricted digit weight with the classical Stern polynomials.",
+        "revision": "75bbbd8328762867898e13fc2d9f4055b262d485",
+        "sha256": "fe5fb64fe709507f71f8e4e455cb00086909cda282e255965722242ade78ccd9"
+      },
+      "state": "preparing",
+      "target_digest": "7b4028d87d2f5a9a68f7c54a03945087743784a8e98b84142f36539773d0eb2d"
+    }
+  }
 }

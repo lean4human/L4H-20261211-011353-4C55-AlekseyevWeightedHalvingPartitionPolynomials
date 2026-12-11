@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A halving partition of $n\\ge 1$ is a finite ordered list $(p_1,\\ldots,p_k)$ of positive integers with sum $n$. Put $p_0=n$. Each $p_i$ is a floor or ceiling half of $p_{i-1}$. When the two halves coincide, there is one possible next part. Repetitions of parts are allowed. The empty list is the unique halving partition of zero.",
+      "id": "halving-partitions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let steps : Composition n → List (ℕ × ℕ) :=\n      fun c => (n :: c.blocks).zip c.blocks\n    let partitions : Finset (Composition n) :=\n      Finset.univ.filter fun c =>\n        (steps c).all (fun step =>\n          decide (step.2 = step.1 / 2 ∨ step.2 = (step.1 + 1) / 2)) = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each step let $q_i\\in\\{0,1,2\\}$ be the unique digit satisfying $p_{i-1}=2p_i+q_i-1$. For a nonempty chain obeying the halving rule, the requirement that the parts sum to $n$ is equivalent to $\\sum_{i=1}^k q_i=k-p_k$.",
+      "id": "rounding-digit-and-balance",
+      "lean_fragment": "    let steps : Composition n → List (ℕ × ℕ) :=\n      fun c => (n :: c.blocks).zip c.blocks\n    let partitions : Finset (Composition n) :=\n      Finset.univ.filter fun c =>\n        (steps c).all (fun step =>\n          decide (step.2 = step.1 / 2 ∨ step.2 = (step.1 + 1) / 2)) = true\n    let weight : ℕ → Polynomial ℤ := fun r => Polynomial.X ^ r\n    let partitionWeight : Polynomial ℤ :=\n      partitions.sum fun c =>\n        weight ((steps c).countP fun step => decide (step.1 = 2 * step.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $P_n(t)$ by summing $t^{\\#\\{i:1\\le i\\le k,\\ q_i=1\\}}$ over the halving partitions of $n$.",
+      "id": "partition-polynomial",
+      "lean_fragment": "    let weight : ℕ → Polynomial ℤ := fun r => Polynomial.X ^ r\n    let partitionWeight : Polynomial ℤ :=\n      partitions.sum fun c =>\n        weight ((steps c).countP fun step => decide (step.1 = 2 * step.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, let $E_n$ consist of all finitely supported digit sequences $e=(e_0,e_1,\\ldots)$ with $e_j\\in\\{0,1,2\\}$ and $\\sum_{j\\ge0}e_j2^j=n-1$.",
+      "id": "hyperbinary-expansions",
+      "lean_fragment": "    else\n      let positions : Finset (Fin n) := Finset.univ\n      let expansions : Finset (Fin n → Fin 3) :=\n        Finset.univ.filter fun e =>\n          positions.sum (fun j => (e j).val * 2 ^ j.val) = n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u(e)=\\#\\{j\\ge0:e_j=1\\}$ and $u_k(e)=\\#\\{0\\le j<k:e_j=1\\}$. The classical Stern polynomial is $S_n(t)=\\sum_{e\\in E_n}t^{u(e)}$.",
+      "id": "stern-polynomial-and-exponents",
+      "lean_fragment": "      let ones : (Fin n → Fin 3) → Finset (Fin n) → ℕ :=\n        fun e indices => (indices.filter fun j => (e j).val = 1).card\n      let below : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => j.val < k\n      let atOrAbove : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => k ≤ j.val\n      let cuts : (Fin n → Fin 3) → Finset ℕ :=\n        fun e => (Finset.range (n + 1)).filter fun k =>\n          0 < k ∧\n            ((atOrAbove k).filter (fun j => (e j).val = 2)).card = 0 ∧\n            1 + (below k).sum (fun j => (e j).val) +\n              (atOrAbove k).sum (fun j => (e j).val * 2 ^ (j.val - k)) = k\n      let sternWeight : Polynomial ℤ :=\n        expansions.sum fun e => weight (ones e positions)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $e\\in E_n$, let $C(e)$ be the set of admissible cuts, namely all integers $k\\ge1$ with $e_j\\in\\{0,1\\}$ for every $j\\ge k$ and\n$$1+\\sum_{0\\le j<k}e_j+\\sum_{j\\ge k}e_j2^{j-k}=k.$$",
+      "id": "admissible-cuts",
+      "lean_fragment": "      let below : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => j.val < k\n      let atOrAbove : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => k ≤ j.val\n      let cuts : (Fin n → Fin 3) → Finset ℕ :=\n        fun e => (Finset.range (n + 1)).filter fun k =>\n          0 < k ∧\n            ((atOrAbove k).filter (fun j => (e j).val = 2)).card = 0 ∧\n            1 + (below k).sum (fun j => (e j).val) +\n              (atOrAbove k).sum (fun j => (e j).val * 2 ^ (j.val - k)) = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "How does requiring the parts to sum to the starting integer change the polynomial that assigns a factor of $t$ to each step with $q_i=1$? Give the following comparison with the classical Stern polynomial for every $n\\ge1$ as an identity in $\\mathbb Z[t]$.\n$$S_n(t)-P_n(t)=\\sum_{\\substack{e\\in E_n\\\\C(e)=\\varnothing}}t^{u(e)}\n+\\sum_{e\\in E_n}\\sum_{k\\in C(e)}\\bigl(t^{u(e)}-t^{u_k(e)}\\bigr).$$\nThe first sum accounts for expansions with no admissible cut. The second adjusts the weight to count the ones among the rounding digits below the cut.",
+      "id": "weighted-comparison",
+      "lean_fragment": "      let sternWeight : Polynomial ℤ :=\n        expansions.sum fun e => weight (ones e positions)\n      let omitted : Polynomial ℤ :=\n        (expansions.filter fun e => (cuts e).card = 0).sum fun e =>\n          weight (ones e positions)\n      let exponentChange : Polynomial ℤ :=\n        expansions.sum fun e =>\n          (cuts e).sum fun k => weight (ones e positions) - weight (ones e (below k))\n      sternWeight - partitionWeight = omitted + exponentChange",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ show that $P_0(t)=1$.",
+      "id": "zero-partition-polynomial",
+      "lean_fragment": "    let weight : ℕ → Polynomial ℤ := fun r => Polynomial.X ^ r\n    let partitionWeight : Polynomial ℤ :=\n      partitions.sum fun c =>\n        weight ((steps c).countP fun step => decide (step.1 = 2 * step.2))\n    if n = 0 then partitionWeight = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cc8deb0386ed0721ae39aeed6f085f081f962f94",
+  "reading": {
+    "en": {
+      "contribution": "The registered identity is a direct corollary of the admissible cut correspondence and the classical full digit weights. It gives the signed difference of integer polynomials for every positive starting integer by including the full weight of excluded expansions and adjusting each admitted weight to count the actual rounding digits. At zero the empty partition has unit weight.",
+      "credit": "Max A. Alekseyev posed the weighted question in Section six and proved the unique admissible cut correspondence in Lemma eleven. The registered identity follows directly from that correspondence, Equation A14 and the empty partition convention in Definition one. Clark Kimberling introduced halving partitions in the On-Line Encyclopedia of Integer Sequences. S. Klavžar, U. Milutinović and C. Petr identified the unrestricted digit weights with the classical Stern polynomials.",
+      "motivation": "Each exactly summed halving partition receives one factor of the polynomial variable per step with rounding digit one. Comparison with the classical Stern polynomial shows how the sum constraint affects the weighted enumeration.",
+      "statement": "How does requiring the parts to sum to the starting integer change the polynomial that assigns a factor of $t$ to each step with $q_i=1$? Give the following comparison with the classical Stern polynomial for every $n\\ge1$ as an identity in $\\mathbb Z[t]$.\n$$S_n(t)-P_n(t)=\\sum_{\\substack{e\\in E_n\\\\C(e)=\\varnothing}}t^{u(e)}\n+\\sum_{e\\in E_n}\\sum_{k\\in C(e)}\\bigl(t^{u(e)}-t^{u_k(e)}\\bigr).$$\nThe first sum accounts for expansions with no admissible cut. The second adjusts the weight to count the ones among the rounding digits below the cut. At $n=0$ show that $P_0(t)=1$.",
+      "title": "How does the sum constraint change the weighted halving-partition polynomials?"
+    },
+    "zh": {
+      "contribution": "登记的恒等式是容许切分对应和经典完整数字权重的直接推论。对每个正的起始整数，它给出整系数多项式之差，计入被排除展开的全部权重，并把有容许切分的展开的权重调整为实际舍入数字的权重。起始整数为零时，空分拆具有单位权重。",
+      "credit": "Max A. Alekseyev 在第六节提出加权问题，并在引理十一证明容许切分的唯一对应。登记的恒等式直接由此对应、附录 A 的第十四式以及定义一的空分拆约定推出。Clark Kimberling 在整数数列在线百科全书中引入折半分拆。S. Klavžar、U. Milutinović 和 C. Petr 将无约束展开的数字权重与经典 Stern 多项式联系起来。",
+      "motivation": "对各项总和等于起始整数的折半分拆，每次舍入数字为一时计入一个变量因子。与经典 Stern 多项式比较，可以说明总和条件怎样改变加权计数。",
+      "statement": "要求分拆各项之和等于起始整数时，每遇到一个 $q_i=1$ 就乘以 $t$ 所得的多项式会怎样改变？对每个 $n\\ge1$，请证明它和经典 Stern 多项式在 $\\mathbb Z[t]$ 中满足下列恒等式。\n$$S_n(t)-P_n(t)=\\sum_{\\substack{e\\in E_n\\\\C(e)=\\varnothing}}t^{u(e)}\n+\\sum_{e\\in E_n}\\sum_{k\\in C(e)}\\bigl(t^{u(e)}-t^{u_k(e)}\\bigr).$$\n第一个和计算没有容许切分位置的展开。第二个和调整权重，使指数只计算切分位置以下的舍入数字中的一。当 $n=0$ 时，证明 $P_0(t)=1$。",
+      "title": "总和约束怎样改变折半分拆的加权多项式？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011353-4C55-AlekseyevWeightedHalvingPartitionPolynomials",
+  "review_scope": {
+    "boundary_cases": "The empty list gives unit weight at zero. At one the zero expansion has its cut at one. Zero extension covers later positions and the balance condition rules out cuts beyond the finite window.",
+    "correspondence": {
+      "conclusion": "For every positive total the signed Stern and partition polynomial difference equals the omitted weights plus the exponent changes. The zero partition polynomial equals one.",
+      "correspondence": "The composition type enforces positive ordered parts and their exact total. The finite digit functions include every expansion because a nonzero digit at position n or later exceeds the positive branch total minus one. The cut range is exhaustive because at cuts beyond n the shifted suffix vanishes and the lower digit sum is at most n minus one. Polynomial sums count the ones on all positions or on lower positions as specified.",
+      "definitions": "Definition one supplies the partitions. Section two supplies the digits and hyperbinary alphabet. Equation twenty-five supplies the cut, and Equation A14 supplies the full weights.",
+      "hypotheses": "The lists have positive ordered parts with the prescribed total. Every step takes a floor or ceiling half. Expansions have finite support, and admissible cuts meet both the binary suffix and balance conditions.",
+      "reviewer": "site-review-5JYncNNL7HcJsUkceMUb1WlVt-2M5TcD0FpREe4VsT8",
+      "scope": "The exact registered identity is a written result directly implied by Definition one, Lemma eleven and Equation A14, as distinguished from the broader independently posed weighted question in Section six. The two-regularity question concerns the integer count sequence and has a separate target.",
+      "source_statement": "Section six, third paragraph, printed page eighteen, asks how retaining the total condition changes the polynomials obtained by weighting the rounding digit one."
+    },
+    "dependencies": "The mathematical correspondence uses Definition one, Equations six through eight, Equation twenty-five, Lemma eleven and Equation A14. The Lean target imports Mathlib for compositions, finite sums and integer polynomials.",
+    "domains": "The starting total is a natural number including zero. For positive totals, the expansions have digits zero through two and the full equation is in integer polynomials.",
+    "nonvacuity": "The zero and one cases have actual partitions. The ordinary binary expansion fits the digit space at every positive input, with the full outer natural number quantifier retained.",
+    "preparer": "site-publication-cc8deb0386ed0721ae39aeed6f085f081f962f94",
+    "reviewer": "site-review-5JYncNNL7HcJsUkceMUb1WlVt-2M5TcD0FpREe4VsT8",
+    "source_sha256": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4",
+    "target_digest": "7b4028d87d2f5a9a68f7c54a03945087743784a8e98b84142f36539773d0eb2d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max A. Alekseyev"
+    ],
+    "locator": "Section 6, third paragraph, printed page 18, for the question. Definition 1, Lemma 11, and Equation A14, printed pages 1, 9, and 22, imply the registered identity.",
+    "path": "README.md",
+    "prior_credit": "Max A. Alekseyev posed the weighted question in Section 6 and proved the unique admissible cut correspondence in Lemma 11. The frozen identity follows from that correspondence, the full Stern weights in Equation A14, and the empty partition convention in Definition 1. Clark Kimberling introduced halving partitions in the OEIS. S. Klavžar, U. Milutinović, and C. Petr identified the unrestricted digit weights with the classical Stern polynomials.",
+    "revision": "cc8deb0386ed0721ae39aeed6f085f081f962f94",
+    "sha256": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4"
+  },
+  "source_digest": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4",
+  "sources": {
+    "README.md": {
+      "sha256": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let steps : Composition n → List (ℕ × ℕ) :=\n      fun c => (n :: c.blocks).zip c.blocks\n    let partitions : Finset (Composition n) :=\n      Finset.univ.filter fun c =>\n        (steps c).all (fun step =>\n          decide (step.2 = step.1 / 2 ∨ step.2 = (step.1 + 1) / 2)) = true\n    let weight : ℕ → Polynomial ℤ := fun r => Polynomial.X ^ r\n    let partitionWeight : Polynomial ℤ :=\n      partitions.sum fun c =>\n        weight ((steps c).countP fun step => decide (step.1 = 2 * step.2))\n    if n = 0 then partitionWeight = 1\n    else\n      let positions : Finset (Fin n) := Finset.univ\n      let expansions : Finset (Fin n → Fin 3) :=\n        Finset.univ.filter fun e =>\n          positions.sum (fun j => (e j).val * 2 ^ j.val) = n - 1\n      let ones : (Fin n → Fin 3) → Finset (Fin n) → ℕ :=\n        fun e indices => (indices.filter fun j => (e j).val = 1).card\n      let below : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => j.val < k\n      let atOrAbove : ℕ → Finset (Fin n) :=\n        fun k => positions.filter fun j => k ≤ j.val\n      let cuts : (Fin n → Fin 3) → Finset ℕ :=\n        fun e => (Finset.range (n + 1)).filter fun k =>\n          0 < k ∧\n            ((atOrAbove k).filter (fun j => (e j).val = 2)).card = 0 ∧\n            1 + (below k).sum (fun j => (e j).val) +\n              (atOrAbove k).sum (fun j => (e j).val * 2 ^ (j.val - k)) = k\n      let sternWeight : Polynomial ℤ :=\n        expansions.sum fun e => weight (ones e positions)\n      let omitted : Polynomial ℤ :=\n        (expansions.filter fun e => (cuts e).card = 0).sum fun e =>\n          weight (ones e positions)\n      let exponentChange : Polynomial ℤ :=\n        expansions.sum fun e =>\n          (cuts e).sum fun k => weight (ones e positions) - weight (ones e (below k))\n      sternWeight - partitionWeight = omitted + exponentChange\n",
+    "state": "preparing",
+    "target_digest": "7b4028d87d2f5a9a68f7c54a03945087743784a8e98b84142f36539773d0eb2d"
+  },
+  "target_id": "proposition"
+}

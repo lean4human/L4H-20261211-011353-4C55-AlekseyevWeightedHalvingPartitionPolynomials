@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal halves give a single possible part. Repeated parts are permitted, and the only zero composition has no blocks.",
+      "clause": "halving-partitions",
+      "conclusion": "The filtered compositions represent all and only the source partitions at the chosen total.",
+      "definitions": "A composition supplies ordered positive blocks of the exact total. The zip supplies the starting total as the predecessor of the first block.",
+      "dependencies": "Mathlib compositions supply order, positivity, exact total and a finite enumeration.",
+      "hypotheses": "Each succeeding block is the floor half or ceiling half of its predecessor as in Definition 1.",
+      "nonvacuity": "At total one the singleton block passes the ceiling half test. At zero the empty composition passes the step test.",
+      "quantifiers": "The outer quantifier binds each natural starting total, and the filter considers every ordered composition of that total.",
+      "scope_and_credit": "Alekseyev credits the definition to Clark Kimberling in OEIS A349552 on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty list supplies the terminal part in the balance equation. The empty list has no step digit.",
+      "clause": "rounding-digit-and-balance",
+      "conclusion": "Interpreting the balance over integers, the telescoping difference between predecessor and successor gives the exact-total condition if and only if the sum of rounding digits equals the length minus the terminal part. The composition type enforces the total directly.",
+      "definitions": "Equation six identifies the digit one with an exact doubling relation between predecessor and successor.",
+      "dependencies": "Equation six and Lemma four give the signed balance. The equality test in the count identifies digit one.",
+      "hypotheses": "The floor or ceiling rule allows exactly the rounding digits in Equation six. The composition type directly imposes the exact total.",
+      "nonvacuity": "A positive even predecessor followed by its exact half realizes digit one. Positive odd predecessors of at least three can realize both roundings with distinct positive successors.",
+      "quantifiers": "The rounding digit is uniquely determined for each step of each nonempty halving list.",
+      "scope_and_credit": "The rounding digit representation and balance calculation are Alekseyev’s in Section two, printed pages three and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list without digit one contributes the constant one. This includes the empty list at zero.",
+      "clause": "partition-polynomial",
+      "conclusion": "The partition polynomial sums one monomial per partition, including multiplicities for exponents that coincide.",
+      "definitions": "The exponent counts the steps where the predecessor equals twice the successor, which is the digit one test.",
+      "dependencies": "Equation six identifies the digit one and Mathlib supplies list counts, finite sums and powers of the formal variable.",
+      "hypotheses": "Only compositions satisfying the halving filter enter the sum. Each retains its prescribed total.",
+      "nonvacuity": "Equal exponents from different partitions contribute separately to the same coefficient.",
+      "quantifiers": "Each accepted partition contributes one monomial indexed by all its consecutive steps.",
+      "scope_and_credit": "The rule weighting occurrences of the digit one while retaining the total is Alekseyev’s question in Section six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero digit at or beyond position n would contribute at least two to the power n, greater than the permitted total.",
+      "clause": "hyperbinary-expansions",
+      "conclusion": "Restricting to the finite window and extending by zero give inverse identifications with the stated expansion set.",
+      "definitions": "The digit function records the first n positions and extends uniquely by zero to later positions.",
+      "dependencies": "Nonnegative digit contributions bound the support. Subtracting one in the positive branch agrees with integer subtraction.",
+      "hypotheses": "The expansion filter retains precisely the power sums equal to the starting integer minus one.",
+      "nonvacuity": "For every positive starting integer the ordinary binary expansion of one less is a permitted hyperbinary expansion.",
+      "quantifiers": "For every positive starting integer the expansion set includes all finitely supported sequences of the three allowed digits.",
+      "scope_and_credit": "Section two gives the classical alphabet and Lemma eleven uses expansions of one less than the starting total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both exponents are zero on an all-zero expansion. A cut at the end of the window retains all positions.",
+      "clause": "stern-polynomial-and-exponents",
+      "conclusion": "The Stern sum uses the full exponent. The corresponding partition weight uses the lower exponent of its cut.",
+      "definitions": "The count uses exactly the positions with digit value one. The lower set uses a strict upper bound at the cut.",
+      "dependencies": "Equation A14 supplies the unrestricted weights and Lemma eleven identifies the lower digits with the actual step digits.",
+      "hypotheses": "Zero extension adds no ones, so both counts may use the retained finite digit window.",
+      "nonvacuity": "The all-zero expansion of zero contributes one at starting total one. Other expansions keep their individual contributions.",
+      "quantifiers": "The full exponent is defined on every expansion and the lower exponent on the positions below each proposed cut.",
+      "scope_and_credit": "Alekseyev credits S. Klavžar, U. Milutinović and C. Petr for the unrestricted Stern weights and proposes the restricted weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Beyond n the suffix value vanishes and the lower digit sum is at most n minus one, so the equality rules out every larger cut.",
+      "clause": "admissible-cuts",
+      "conclusion": "The finite set implements exactly the admissibility tests of Equation twenty-five and includes a cut at position n if it passes.",
+      "definitions": "The prefix is strictly below the cut and the suffix includes the cut. Suffix place values are shifted down by the cut position.",
+      "dependencies": "Equation twenty-five supplies the cut tests. The three-value alphabet makes absence of two equivalent to an ordinary binary suffix.",
+      "hypotheses": "The suffix must contain only binary digits, and one plus the lower digit sum plus the shifted suffix value must equal the cut.",
+      "nonvacuity": "At starting total one the all-zero expansion passes both cut tests at position one.",
+      "quantifiers": "For each positive input every expansion has its own set of positive admissible cut positions.",
+      "scope_and_credit": "Alekseyev’s Lemma eleven proves that the admissible cut exists exactly on the image of the partition map and is unique there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At starting total one there is a unique cut and the two exponents agree, so the difference and both correction terms vanish.",
+      "clause": "weighted-comparison",
+      "conclusion": "The signed difference subtracts the partition weight from the Stern weight and equals the omitted contribution plus the exponent adjustment.",
+      "definitions": "The first sum counts full monomials over expansions with empty cut sets. The second uses full monomials minus the lower monomials at the valid cuts.",
+      "dependencies": "Lemma eleven gives a bijection between halving partitions and expansions with an admissible cut, including uniqueness and equality of the prefix digits with the actual rounding digits. Equation A14 supplies full Stern weights, so partitioning its sum into omitted and admitted expansions and subtracting the lower weights gives the signed difference.",
+      "hypotheses": "The only input restriction is positivity. The terms use the cut tests and the two exponents defined in the preceding clauses.",
+      "nonvacuity": "The cut correspondence identifies all accepted expansion weights with actual partitions and the equality compares every coefficient.",
+      "quantifiers": "The positive branch asserts an equality in the entire integer polynomial ring for each positive natural total.",
+      "scope_and_credit": "Alekseyev posed the weighted question in Section six and proved the cut correspondence in Lemma eleven. The registered identity is a written result implied by that correspondence, the classical weights in Equation A14, and the zero convention. The broad original question is preserved in its historical citation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case uses the partition weight directly. The expansion of the starting integer minus one is defined in the positive branch.",
+      "clause": "zero-partition-polynomial",
+      "conclusion": "The empty partition contributes a single constant monomial, giving the unit polynomial at zero.",
+      "definitions": "The unique composition of zero has no blocks and its step list has zero occurrences of the weighted digit.",
+      "dependencies": "The empty case in Definition one and the exponent-zero rule for the polynomial variable supply the unit value.",
+      "hypotheses": "The empty composition passes the halving filter because it has no successive pair to check.",
+      "nonvacuity": "The unique empty composition yields an actual term in the sum, with exponent zero.",
+      "quantifiers": "The zero case remains within the universal natural number quantifier and selects the explicit zero branch.",
+      "scope_and_credit": "Alekseyev’s empty-partition convention and the stated weighting rule determine this boundary value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "348dd508dd9073e6324553b33715c42ce9cae56afd2a19ccf84e4ee899865ae0",
+  "repository": "lean4human/L4H-20261211-011353-4C55-AlekseyevWeightedHalvingPartitionPolynomials",
+  "reviewer_operation": "site-review-5JYncNNL7HcJsUkceMUb1WlVt-2M5TcD0FpREe4VsT8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript fixes the positive integer polynomial comparison and the zero unit value. The eight clauses cover the ordered positive partitions, rounding balance, partition weight, complete expansion domain, Stern weight, admissible cuts and signed comparison. Definition one supplies the empty partition. Lemma eleven transports each partition weight to the lower digits of the unique admissible cut, while Equation A14 gives the unrestricted full digit weights. Splitting the full sum and subtracting the lower weights yields the precise identity. Section six supplies the independently posed weighted question. The corrected registration and credit therefore identify the exact displayed identity as a direct written corollary, with the historic open-ended question and its author retained in the citations.",
+  "source_digest": "a82d312d73e6e130f6e5e0f0d95c7d99bcfafb81f6b63991c56fe5fcf29c7fc4",
+  "target_id": "proposition"
+}
